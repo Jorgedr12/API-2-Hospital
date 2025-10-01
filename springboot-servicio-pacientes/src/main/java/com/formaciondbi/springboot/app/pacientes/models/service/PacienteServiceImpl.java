@@ -35,4 +35,27 @@ public class PacienteServiceImpl implements IPacienteService{
     public Paciente save(Paciente paciente) {
         return pacientedao.save(paciente);
     }
+    
+    @Transactional
+    public void delete(Long id) {
+        pacientedao.deleteById(id);
+    }
+
+    @Override
+    @Transactional
+    public Paciente update(Long id, Paciente paciente) {
+        Paciente pacienteExistente = pacientedao.findById(id).orElse(null);
+        if (pacienteExistente == null) {
+            throw new RuntimeException("No existe el paciente con ID " + id);
+        }
+
+        pacienteExistente.setNombre(paciente.getNombre());
+        pacienteExistente.setApellido(paciente.getApellido());
+        pacienteExistente.setFechaNacimiento(paciente.getFechaNacimiento());
+        pacienteExistente.setSexo(paciente.getSexo());
+        pacienteExistente.setTelefono(paciente.getTelefono());
+        pacienteExistente.setNss(paciente.getNss());
+
+        return pacientedao.save(pacienteExistente);
+    }
 }

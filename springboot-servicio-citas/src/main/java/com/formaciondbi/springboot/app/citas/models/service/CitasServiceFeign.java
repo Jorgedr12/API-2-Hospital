@@ -56,4 +56,27 @@ public class CitasServiceFeign implements CitasService {
     public Cita save(Cita cita) {
         return citaDao.save(cita);
     }
+    
+    @Override
+    public Cita update(Long id, Cita cita) {
+        Cita citaExistente = citaDao.findById(id).orElse(null);
+        if (citaExistente == null) {
+            throw new RuntimeException("No existe la cita con ID " + id);
+        }
+
+        citaExistente.setMotivo(cita.getMotivo());
+        citaExistente.setFechaCita(cita.getFechaCita());
+        citaExistente.setEstado(cita.getEstado());
+        citaExistente.setPacienteId(cita.getPacienteId());
+
+        return citaDao.save(citaExistente);
+    }
+    
+    @Override
+    public void delete(Long id) {
+        if (!citaDao.existsById(id)) {
+            throw new RuntimeException("No existe la cita con ID " + id);
+        }
+        citaDao.deleteById(id);
+    }
 }
