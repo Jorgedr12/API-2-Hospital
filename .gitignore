@@ -1,0 +1,23 @@
+# Eclipse
+.metadata/
+bin/
+*.class
+
+# Archivos temporales
+*.log
+*.tmp
+*.swp
+
+# Spring Boot / Java
+target/
+*.jar
+*.war
+
+# Configuración local
+*.iml
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
